@@ -1,0 +1,68 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useSession, signOut } from "next-auth/react";
+import { useCartStore } from "@/lib/cart-store";
+
+export default function Navbar() {
+  const { data: session } = useSession();
+  const totalItems = useCartStore((s) => s.totalItems());
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-black/10 bg-cream/95 backdrop-blur dark:border-white/10">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <Link href="/" className="flex items-center gap-2 text-xl font-black tracking-tight text-brand-dark">
+          <span className="text-2xl">🍔</span> SmashedFoo
+        </Link>
+
+        <div className="flex items-center gap-5 text-sm font-medium">
+          <Link href="/menu" className="hover:text-brand">
+            Menu
+          </Link>
+
+          {session?.user?.role === "ADMIN" && (
+            <Link href="/admin" className="hover:text-brand">
+              Admin
+            </Link>
+          )}
+
+          {session ? (
+            <>
+              <Link href="/account" className="hover:text-brand">
+                My Orders
+              </Link>
+              <button onClick={() => signOut({ callbackUrl: "/" })} className="hover:text-brand">
+                Sign out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className="hover:text-brand">
+                Log in
+              </Link>
+              <Link href="/signup" className="hover:text-brand">
+                Sign up
+              </Link>
+            </>
+          )}
+
+          <Link
+            href="/cart"
+            className="relative flex items-center gap-1 rounded-full bg-brand px-4 py-2 font-semibold text-white transition-colors hover:bg-brand-dark"
+          >
+            🛒 Cart
+            {mounted && totalItems > 0 && (
+              <span className="ml-1 rounded-full bg-white px-2 text-xs font-bold text-brand-dark">
+                {totalItems}
+              </span>
+            )}
+          </Link>
+        </div>
+      </nav>
+    </header>
+  );
+}
