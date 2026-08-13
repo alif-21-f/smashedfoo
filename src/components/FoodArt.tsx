@@ -99,10 +99,21 @@ function DrinkArt({ className }: { className?: string }) {
   );
 }
 
+function BurgerPhoto({ className }: { className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return (
+    <img
+      src="/photos/burger-hero.jpg"
+      alt="Smashed beef burger"
+      className={`${className ?? ""} rounded-xl object-cover`}
+    />
+  );
+}
+
 export function FoodArt({ kind, className }: { kind: ArtKind; className?: string }) {
   switch (kind) {
     case "burger":
-      return <BurgerArt className={className} />;
+      return <BurgerPhoto className={className} />;
     case "fries":
       return <FriesArt className={className} />;
     case "shake":
