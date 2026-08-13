@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useCartStore } from "@/lib/cart-store";
+import { FoodArt } from "@/components/FoodArt";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -28,7 +29,7 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 py-24 text-center">
-        <p className="text-2xl font-black text-brand-dark">Your cart is empty</p>
+        <p className="text-2xl font-bold text-brand-dark">Your cart is empty</p>
       </div>
     );
   }
@@ -68,12 +69,13 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto w-full max-w-lg flex-1 px-4 py-12">
-      <h1 className="text-2xl font-black text-brand-dark">Checkout</h1>
+      <h1 className="text-2xl font-bold text-brand-dark">Checkout</h1>
 
       <div className="mt-6 rounded-xl border border-black/10 bg-card p-4 dark:border-white/10">
         {items.map((item) => (
-          <div key={item.menuItemId} className="flex justify-between py-1 text-sm">
-            <span>
+          <div key={item.menuItemId} className="flex items-center justify-between gap-3 py-1.5 text-sm">
+            <span className="flex items-center gap-2">
+              <FoodArt kind={item.art} className="h-8 w-8 shrink-0" />
               {item.quantity} &times; {item.name}
             </span>
             <span>${(item.price * item.quantity).toFixed(2)}</span>

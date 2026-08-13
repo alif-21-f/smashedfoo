@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fff8f0;
-  --foreground: #1a1614;
-  --brand: #d62828;
-  --brand-dark: #8c1c1c;
-  --ink: #1a1614;
-  --cream: #fff8f0;
+  --background: #fdf6ec;
+  --foreground: #211a15;
+  --brand: #c0392b;
+  --brand-dark: #7c1f1a;
+  --ink: #1c1512;
+  --cream: #fdf6ec;
   --card: #ffffff;
 }
 
@@ -20,18 +20,38 @@
   --color-card: var(--card);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #17130f;
-    --foreground: #fdf3e7;
+    --foreground: #fbf2e4;
     --card: #241d17;
   }
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: var(--brand);
+  color: white;
 }

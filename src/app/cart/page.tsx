@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCartStore } from "@/lib/cart-store";
+import { FoodArt } from "@/components/FoodArt";
 
 export default function CartPage() {
   const { items, setQuantity, removeItem, totalPrice } = useCartStore();
@@ -16,7 +17,7 @@ export default function CartPage() {
     return (
       <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 py-24 text-center">
         <p className="text-4xl">🛒</p>
-        <h1 className="mt-4 text-2xl font-black text-brand-dark">Your cart is empty</h1>
+        <h1 className="mt-4 text-2xl text-brand-dark">Your cart is empty</h1>
         <Link
           href="/menu"
           className="mt-6 rounded-full bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark"
@@ -29,7 +30,7 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl flex-1 px-4 py-12">
-      <h1 className="text-2xl font-black text-brand-dark">Your Cart</h1>
+      <h1 className="text-2xl text-brand-dark">Your Cart</h1>
 
       <div className="mt-6 flex flex-col gap-4">
         {items.map((item) => (
@@ -37,7 +38,7 @@ export default function CartPage() {
             key={item.menuItemId}
             className="flex items-center gap-4 rounded-xl border border-black/10 bg-card p-4 dark:border-white/10"
           >
-            <span className="text-3xl">{item.imageEmoji}</span>
+            <FoodArt kind={item.art} className="h-14 w-14 shrink-0" />
             <div className="flex-1">
               <p className="font-bold">{item.name}</p>
               <p className="text-sm text-foreground/70">${item.price.toFixed(2)} each</p>
@@ -73,7 +74,7 @@ export default function CartPage() {
 
       <div className="mt-8 flex items-center justify-between border-t border-black/10 pt-6 dark:border-white/10">
         <span className="text-lg font-bold">Total</span>
-        <span className="text-xl font-black text-brand">${totalPrice().toFixed(2)}</span>
+        <span className="text-xl font-bold text-brand">${totalPrice().toFixed(2)}</span>
       </div>
 
       <Link

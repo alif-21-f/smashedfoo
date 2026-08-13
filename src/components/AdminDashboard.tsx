@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import useSWR from "swr";
+import { FoodArt } from "@/components/FoodArt";
+import { artKindForCategory } from "@/lib/art";
 
 const fetcher = (url: string) => fetch(url).then((res) => res.json());
 
@@ -34,7 +36,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-12">
-      <h1 className="text-2xl font-black text-brand-dark">Admin Dashboard</h1>
+      <h1 className="text-2xl font-bold text-brand-dark">Admin Dashboard</h1>
 
       <div className="mt-6 flex gap-2 border-b border-black/10 dark:border-white/10">
         {(["orders", "menu"] as const).map((t) => (
@@ -177,7 +179,7 @@ function MenuTab() {
                 className="flex items-center justify-between rounded-lg border border-black/10 bg-card p-3 dark:border-white/10"
               >
                 <div className="flex items-center gap-2">
-                  <span>{item.imageEmoji}</span>
+                  <FoodArt kind={artKindForCategory(category.name)} className="h-8 w-8 shrink-0" />
                   <span className="font-semibold">{item.name}</span>
                   <span className="text-sm text-foreground/60">${item.price.toFixed(2)}</span>
                 </div>

@@ -54,7 +54,7 @@ export default function OrderTrackingPage() {
 
   return (
     <div className="mx-auto w-full max-w-2xl flex-1 px-4 py-12">
-      <h1 className="text-2xl font-black text-brand-dark">Order #{order.id.slice(-8).toUpperCase()}</h1>
+      <h1 className="text-2xl font-bold text-brand-dark">Order #{order.id.slice(-8).toUpperCase()}</h1>
 
       {isCancelled ? (
         <p className="mt-6 rounded-lg bg-red-100 px-4 py-3 font-semibold text-brand-dark">

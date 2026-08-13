@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { useCartStore } from "@/lib/cart-store";
+import { Logo } from "@/components/FoodArt";
 
 export default function Navbar() {
   const { data: session } = useSession();
@@ -15,8 +16,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-black/10 bg-cream/95 backdrop-blur dark:border-white/10">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center gap-2 text-xl font-black tracking-tight text-brand-dark">
-          <span className="text-2xl">🍔</span> SmashedFoo
+        <Link href="/" className="font-display flex items-center gap-2 text-xl text-brand-dark">
+          <Logo className="h-9 w-9" /> SmashedFoo
         </Link>
 
         <div className="flex items-center gap-5 text-sm font-medium">

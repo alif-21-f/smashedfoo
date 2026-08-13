@@ -1,11 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { ArtKind } from "@/lib/art";
 
 export type CartItem = {
   menuItemId: string;
   name: string;
   price: number;
-  imageEmoji: string;
+  art: ArtKind;
   quantity: number;
 };
 

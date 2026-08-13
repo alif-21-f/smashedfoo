@@ -39,7 +39,7 @@ export default function AccountPage() {
 
   return (
     <div className="mx-auto w-full max-w-2xl flex-1 px-4 py-12">
-      <h1 className="text-2xl font-black text-brand-dark">My Orders</h1>
+      <h1 className="text-2xl font-bold text-brand-dark">My Orders</h1>
 
       {!data?.orders?.length && <p className="mt-6 text-foreground/70">You haven&apos;t placed any orders yet.</p>}
 
