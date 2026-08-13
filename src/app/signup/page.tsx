@@ -76,7 +76,7 @@ export default function SignupPage() {
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 rounded-full bg-brand px-6 py-3 font-bold text-white transition-colors hover:bg-brand-dark disabled:opacity-60"
+          className="mt-2 rounded-lg bg-brand px-6 py-3 font-bold text-white shadow-sm transition-colors hover:bg-brand-dark disabled:opacity-60"
         >
           {loading ? "Creating account..." : "Sign up"}
         </button>

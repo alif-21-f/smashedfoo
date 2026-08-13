@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { useCartStore } from "@/lib/cart-store";
-import { Logo } from "@/components/FoodArt";
+import { Logo, CartIcon } from "@/components/FoodArt";
 
 export default function Navbar() {
   const { data: session } = useSession();
@@ -53,11 +53,12 @@ export default function Navbar() {
 
           <Link
             href="/cart"
-            className="relative flex items-center gap-1 rounded-full bg-brand px-4 py-2 font-semibold text-white transition-colors hover:bg-brand-dark"
+            className="relative flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark"
           >
-            🛒 Cart
+            <CartIcon className="h-4 w-4" />
+            Cart
             {mounted && totalItems > 0 && (
-              <span className="ml-1 rounded-full bg-white px-2 text-xs font-bold text-brand-dark">
+              <span className="ml-0.5 rounded-full bg-white px-2 text-xs font-bold text-brand-dark">
                 {totalItems}
               </span>
             )}

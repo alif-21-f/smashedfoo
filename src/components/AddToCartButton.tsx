@@ -27,7 +27,7 @@ export default function AddToCartButton({
   return (
     <button
       onClick={handleClick}
-      className="mt-3 w-full rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+      className="mt-3 w-full rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
     >
       {added ? "Added ✓" : "Add to cart"}
     </button>

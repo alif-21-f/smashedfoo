@@ -17,15 +17,15 @@ export default async function Home() {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 sm:flex-row">
           <div className="flex-1 text-center sm:text-left">
             <h1 className="text-4xl leading-tight sm:text-6xl">
-              Smashed fresh. <span className="text-yellow-300">Served fast.</span>
+              Smashed fresh. <span className="text-gold">Served fast.</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-white/90 sm:mx-0">
+            <p className="mx-auto mt-4 max-w-xl text-lg text-white/85 sm:mx-0">
               SmashedFoo grills up crispy-edged smash burgers, loaded sides, and hand-spun shakes — order
               online and track it live.
             </p>
             <Link
               href="/menu"
-              className="mt-8 inline-block rounded-full bg-yellow-300 px-8 py-3 text-lg font-semibold text-brand-dark shadow-lg transition-transform hover:scale-105"
+              className="mt-8 inline-block rounded-lg bg-gold px-8 py-3 text-lg font-semibold text-brand-dark shadow-lg transition-colors hover:brightness-95"
             >
               Order Now
             </Link>

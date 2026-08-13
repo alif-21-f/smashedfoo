@@ -3,11 +3,12 @@
 :root {
   --background: #fdf6ec;
   --foreground: #211a15;
-  --brand: #c0392b;
-  --brand-dark: #7c1f1a;
+  --brand: #b23a2c;
+  --brand-dark: #6f1f18;
   --ink: #1c1512;
   --cream: #fdf6ec;
   --card: #ffffff;
+  --gold: #d79a4e;
 }
 
 @theme inline {
@@ -18,6 +19,7 @@
   --color-ink: var(--ink);
   --color-cream: var(--cream);
   --color-card: var(--card);
+  --color-gold: var(--gold);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-display);

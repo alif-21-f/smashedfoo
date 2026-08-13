@@ -3,13 +3,29 @@ import type { ArtKind } from "@/lib/art";
 export function Logo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="20" cy="20" r="20" fill="#8c1c1c" />
+      <circle cx="20" cy="20" r="20" fill="#6f1f18" />
       <path d="M9 24.5c0-1.4 1.1-2.5 2.5-2.5h17c1.4 0 2.5 1.1 2.5 2.5S29.9 27 28.5 27h-17C10.1 27 9 25.9 9 24.5Z" fill="#fff8f0" />
       <path d="M10.5 21c0-5.2 4.6-9 9.5-9s9.5 3.8 9.5 9H10.5Z" fill="#f2b768" />
       <circle cx="15.5" cy="16.5" r="0.9" fill="#fff8f0" />
       <circle cx="20" cy="14.5" r="0.9" fill="#fff8f0" />
       <circle cx="24.5" cy="16.5" r="0.9" fill="#fff8f0" />
       <rect x="9.5" y="19.5" width="21" height="2.4" rx="1.2" fill="#4c8a3f" />
+    </svg>
+  );
+}
+
+export function CartIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.6L20.5 8H6.2"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="10" cy="21" r="1.4" fill="currentColor" />
+      <circle cx="17" cy="21" r="1.4" fill="currentColor" />
     </svg>
   );
 }
@@ -77,7 +93,7 @@ function DrinkArt({ className }: { className?: string }) {
       <path d="M33 30 H67 L61 88 Q50 92 39 88Z" fill="#e3e9f0" />
       <path d="M33 30 H67 L65 42 H35Z" fill="#d62828" />
       <path d="M39 42 H61 L57 84 Q50 87 43 84Z" fill="#bcd4ea" opacity="0.7" />
-      <rect x="30" y="24" width="40" height="8" rx="4" fill="#8c1c1c" />
+      <rect x="30" y="24" width="40" height="8" rx="4" fill="#6f1f18" />
       <rect x="58" y="6" width="6" height="26" rx="3" transform="rotate(14 61 19)" fill="#f2b768" />
     </svg>
   );

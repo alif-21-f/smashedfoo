@@ -244,7 +244,7 @@ function MenuTab() {
           {error && <p className="text-sm text-brand">{error}</p>}
           <button
             type="submit"
-            className="rounded-full bg-brand px-6 py-2 font-bold text-white hover:bg-brand-dark"
+            className="rounded-lg bg-brand px-6 py-2 font-bold text-white hover:bg-brand-dark"
           >
             Add item
           </button>

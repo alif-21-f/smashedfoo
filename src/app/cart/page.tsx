@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCartStore } from "@/lib/cart-store";
-import { FoodArt } from "@/components/FoodArt";
+import { FoodArt, CartIcon } from "@/components/FoodArt";
 
 export default function CartPage() {
   const { items, setQuantity, removeItem, totalPrice } = useCartStore();
@@ -16,11 +16,11 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 py-24 text-center">
-        <p className="text-4xl">🛒</p>
+        <CartIcon className="h-12 w-12 text-brand/50" />
         <h1 className="mt-4 text-2xl text-brand-dark">Your cart is empty</h1>
         <Link
           href="/menu"
-          className="mt-6 rounded-full bg-brand px-6 py-3 font-bold text-white hover:bg-brand-dark"
+          className="mt-6 rounded-lg bg-brand px-6 py-3 font-bold text-white shadow-sm hover:bg-brand-dark"
         >
           Browse the menu
         </Link>
@@ -79,7 +79,7 @@ export default function CartPage() {
 
       <Link
         href="/checkout"
-        className="mt-6 block w-full rounded-full bg-brand px-6 py-3 text-center font-bold text-white hover:bg-brand-dark"
+        className="mt-6 block w-full rounded-lg bg-brand px-6 py-3 text-center font-bold text-white shadow-sm hover:bg-brand-dark"
       >
         Proceed to Checkout
       </Link>

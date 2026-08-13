@@ -3,6 +3,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getStripe } from "@/lib/stripe";
+import { sendOrderConfirmationEmail } from "@/lib/email";
 
 const checkoutSchema = z.object({
   items: z
@@ -62,17 +63,27 @@ export async function POST(request: Request) {
     },
   });
 
+  const origin = request.headers.get("origin") ?? process.env.NEXTAUTH_URL ?? "http://localhost:3000";
+
   let stripe;
   try {
     stripe = getStripe();
   } catch (err) {
+    await sendOrderConfirmationEmail({
+      to: session.user.email!,
+      customerName: session.user.name ?? "there",
+      orderId: order.id,
+      items: orderItems,
+      total,
+      deliveryAddress,
+      orderUrl: `${origin}/order/${order.id}`,
+    });
+
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Stripe isn't configured yet.", orderId: order.id },
       { status: 503 }
     );
   }
-
-  const origin = request.headers.get("origin") ?? process.env.NEXTAUTH_URL ?? "http://localhost:3000";
 
   const checkoutSession = await stripe.checkout.sessions.create({
     mode: "payment",
