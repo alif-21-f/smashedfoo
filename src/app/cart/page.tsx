@@ -6,7 +6,7 @@ import { useCartStore } from "@/lib/cart-store";
 import { FoodArt, CartIcon } from "@/components/FoodArt";
 
 export default function CartPage() {
-  const { items, setQuantity, removeItem, totalPrice } = useCartStore();
+  const { items, incrementQuantity, decrementQuantity, removeItem, totalPrice } = useCartStore();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -45,7 +45,7 @@ export default function CartPage() {
             </div>
             <div className="flex items-center gap-2">
               <button
-                onClick={() => setQuantity(item.menuItemId, item.quantity - 1)}
+                onClick={() => decrementQuantity(item.menuItemId)}
                 className="h-8 w-8 rounded-full border border-black/15 font-bold dark:border-white/20"
                 aria-label={`Decrease ${item.name} quantity`}
               >
@@ -53,7 +53,7 @@ export default function CartPage() {
               </button>
               <span className="w-6 text-center">{item.quantity}</span>
               <button
-                onClick={() => setQuantity(item.menuItemId, item.quantity + 1)}
+                onClick={() => incrementQuantity(item.menuItemId)}
                 className="h-8 w-8 rounded-full border border-black/15 font-bold dark:border-white/20"
                 aria-label={`Increase ${item.name} quantity`}
               >
